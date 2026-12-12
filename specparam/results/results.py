@@ -245,6 +245,12 @@ class Results():
                       self.modes.periodic, self.params.periodic.get_params('fit'),
                       return_components=True)
 
+        # Restore the isolated data components when the original spectrum is available.
+        if self._model is not None and self._model.data.has_data:
+            spectrum = self._model.data.power_spectrum
+            self.model._spectrum_peak_rm = spectrum - self.model._peak_fit
+            self.model._spectrum_flat = spectrum - self.model._ap_fit
+
 
 @replace_docstring_sections([docs_get_section(Results.__doc__, 'Parameters'),
                              docs_get_section(Results.__doc__, 'Attributes')])

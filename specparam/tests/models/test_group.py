@@ -358,6 +358,12 @@ def test_get_model(tfg):
         assert getattr(tfm1.results.params, component).has_params
     assert np.all(tfm1.results.model.modeled_spectrum)
 
+    # Regenerating a fit also restores the isolated data without refitting.
+    spectrum = tfm1.data.get_data()
+    for component, other in [('peak', 'aperiodic'), ('aperiodic', 'peak')]:
+        assert_equal(tfm1.data.get_data(component),
+                     spectrum - tfm1.results.model.get_component(other))
+
     # Test when object has no data (clear a copy of tfg)
     new_tfg = tfg.copy()
     new_tfg._reset_data_results(False, True, True, True)
